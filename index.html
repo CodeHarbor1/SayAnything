@@ -5275,7 +5275,7 @@ function displayQuestions(selectedQuestions) {
     // Instruction
     const instruction = document.createElement("p");
     instruction.textContent =
-        "Feel free to edit questions, then select the question you want!";
+        "";
     instruction.style.textAlign = "center";
     instruction.style.marginTop = "25px";
     instruction.style.fontWeight = "bold";
@@ -5300,16 +5300,19 @@ function displayQuestions(selectedQuestions) {
 
         button.onclick = function () {
 
+            // Hide all question cards
             cards.forEach(c => {
-                c.card.classList.remove("selected-question");
+                c.card.style.display = "none";
             });
 
-            cards[index].card.classList.add("selected-question");
+            // Hide selection buttons
+            buttonContainer.style.display = "none";
 
+            // Update selected question display
             selectedDisplay.innerHTML = "";
 
             const heading = document.createElement("h3");
-            heading.textContent = "Your Selected Question";
+            heading.textContent = "Your Selected Question:";
 
             const selectedText = document.createElement("p");
             selectedText.textContent = item.text.value;
@@ -5318,7 +5321,6 @@ function displayQuestions(selectedQuestions) {
             selectedDisplay.appendChild(selectedText);
 
         };
-
         buttonContainer.appendChild(button);
 
     });
