@@ -5272,18 +5272,7 @@ function displayQuestions(selectedQuestions) {
 
     });
 
-    // Instruction
-    const instruction = document.createElement("p");
-    instruction.textContent =
-        "Feel free to edit questions, then select the question you want!";
-    instruction.style.textAlign = "center";
-    instruction.style.marginTop = "25px";
-    instruction.style.fontWeight = "bold";
-    instruction.style.color = "white";
-
-    container.appendChild(instruction);
-
-    // Selection buttons at the bottom
+    // Selection buttons
     const buttonContainer = document.createElement("div");
     buttonContainer.style.display = "flex";
     buttonContainer.style.justifyContent = "center";
@@ -5292,7 +5281,28 @@ function displayQuestions(selectedQuestions) {
 
     const selectedDisplay = document.createElement("div");
     selectedDisplay.id = "selected-question-display";
+    selectedDisplay.style.display = "none";
 
+    // Show All Questions button
+    const showQuestionsButton = document.createElement("button");
+    showQuestionsButton.textContent = "RE-SHOW ALL QUESTIONS";
+    showQuestionsButton.style.display = "none";
+    showQuestionsButton.style.marginTop = "15px";
+
+    showQuestionsButton.onclick = function () {
+
+        cards.forEach(c => {
+            c.card.style.display = "flex";
+            c.card.classList.remove("selected-question");
+        });
+
+        buttonContainer.style.display = "flex";
+        selectedDisplay.style.display = "none";
+        showQuestionsButton.style.display = "none";
+
+    };
+
+    // Create selection buttons
     cards.forEach((item, index) => {
 
         const button = document.createElement("button");
@@ -5300,22 +5310,30 @@ function displayQuestions(selectedQuestions) {
 
         button.onclick = function () {
 
+            // Hide all question cards
             cards.forEach(c => {
+                c.card.style.display = "none";
                 c.card.classList.remove("selected-question");
             });
 
-            cards[index].card.classList.add("selected-question");
+            // Hide selection buttons
+            buttonContainer.style.display = "none";
 
+            // Display selected question
             selectedDisplay.innerHTML = "";
+            selectedDisplay.style.display = "block";
 
             const heading = document.createElement("h3");
-            heading.textContent = "Your Selected Question";
+            heading.textContent = "Your Selected Question:";
 
             const selectedText = document.createElement("p");
             selectedText.textContent = item.text.value;
 
             selectedDisplay.appendChild(heading);
             selectedDisplay.appendChild(selectedText);
+
+            // Show restore button
+            showQuestionsButton.style.display = "inline-block";
 
         };
 
@@ -5325,7 +5343,10 @@ function displayQuestions(selectedQuestions) {
 
     container.appendChild(buttonContainer);
     container.appendChild(selectedDisplay);
+    container.appendChild(showQuestionsButton);
+
 }
+
 
 // =====================================
 // START APPLICATION
